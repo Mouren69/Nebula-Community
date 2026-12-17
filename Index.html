@@ -1,0 +1,447 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebula Community — Official Gaming Hub</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi tema kustom Tailwind (Merah, Hitam, Putih) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            carbon: '#121216',
+            crimson: '#dc2626',
+            roseburn: '#e11d48',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Efek grid latar belakang & glow merah halus */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .crimson-glow {
+      box-shadow: 0 0 40px -10px rgba(220, 38, 38, 0.45);
+    }
+
+    .crimson-border-glow:hover {
+      border-color: rgba(225, 29, 72, 0.65);
+      box-shadow: 0 12px 32px -12px rgba(225, 29, 72, 0.35);
+    }
+
+    /* Animasi toast notification */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .toast-active {
+      display: flex !important;
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+
+    /* Transisi fade panel game */
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-fade-in {
+      animation: fadeInPanel 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#f8fafc] font-sans antialiased overflow-x-hidden selection:bg-crimson selection:text-white">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-obsidian/90 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-crimson to-roseburn flex items-center justify-center shadow-lg shadow-crimson/30 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </span>
+        <span class="font-display font-extrabold text-base sm:text-lg tracking-wider text-white">
+          NEBULA <span class="text-crimson">COMMUNITY</span>
+        </span>
+      </a>
+
+      <!-- Link Cepat Desktop -->
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
+        <a href="#game-khusus" class="hover:text-white transition-colors">Game Khusus</a>
+      </nav>
+
+      <!-- Tombol Support di Navbar -->
+      <a
+        href="https://sociabuzz.com/mouren69/support"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-crimson hover:bg-roseburn text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-lg shadow-crimson/25"
+      >
+        Support
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO & MAIN LINKS ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-grid-pattern pt-16 pb-20 sm:pt-24 sm:pb-24">
+      <!-- Accent glow merah -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-crimson/20 rounded-full blur-[120px]"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-carbon border border-crimson/40 text-xs sm:text-sm font-medium text-slate-200 mb-6 shadow-lg">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-roseburn opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-crimson"></span>
+          </span>
+          <span>Official Gaming Community Hub</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-4">
+          NEBULA <span class="text-crimson">COMMUNITY</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-sm sm:text-lg text-slate-300 leading-relaxed mb-10">
+          Rumah utama komunitas gaming <strong class="text-white">Mouren</strong>. Temukan tautan resmi, dukungan creator, serta akses cepat ke seluruh <strong class="text-white">Game Khusus</strong> komunitas kami.
+        </p>
+
+        <!-- Tombol Utama: TikTok & Support Social Buzz -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+          <!-- Link TikTok -->
+          <a
+            href="https://www.tiktok.com/@mouren.leraje?_r=1&_t=ZS-9CI95IkG44i"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-carbon hover:bg-white/10 border border-white/20 hover:border-white/40 text-white font-bold text-sm sm:text-base transition-all active:scale-95"
+          >
+            <!-- TikTok Icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            TikTok @mouren.leraje
+          </a>
+
+          <!-- Link Support Social Buzz -->
+          <a
+            href="https://sociabuzz.com/mouren69/support"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-crimson to-roseburn hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm sm:text-base transition-all active:scale-95 crimson-glow"
+          >
+            <!-- Heart / Support Icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            Support Social Buzz
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SECTION GAME KHUSUS ==================== -->
+    <section id="game-khusus" class="py-16 sm:py-24 border-t border-white/10 bg-carbon/40">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson">Pilih Game</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Game Khusus</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Buka panel game di bawah ini untuk mengakses tautan download, kode referral resmi, dan Discord Nebula.
+          </p>
+        </div>
+
+        <!-- Tab Selector Game -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist" aria-label="Daftar Game Khusus">
+          <button
+            type="button"
+            role="tab"
+            data-game="seal"
+            onclick="switchGameTab('seal')"
+            class="game-tab-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all bg-crimson text-white shadow-lg shadow-crimson/30"
+          >
+            <span>1. Seal Reunion</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] uppercase tracking-wider">Aktif</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            data-game="upcoming"
+            onclick="switchGameTab('upcoming')"
+            class="game-tab-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all bg-carbon text-slate-300 border border-white/10 hover:text-white hover:border-white/30"
+          >
+            <span>2. Game Lain yang Akan Datang</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] uppercase tracking-wider text-slate-300">Soon</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Seal Reunion -->
+        <div id="panel-seal" class="panel-fade-in rounded-2xl bg-carbon border border-crimson/40 p-6 sm:p-8 crimson-glow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-crimson/20 text-rose-400 border border-crimson/30 text-xs font-bold uppercase tracking-wider">
+                Game #1 • Official Active
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-3">Seal Reunion</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                Akses download resmi, kode referral streamer &amp; guild, serta info Discord komunitas Nebula.
+              </p>
+            </div>
+
+            <!-- Link Download Seal Reunion -->
+            <a
+              href="https://sealreunion.com/download"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-crimson to-roseburn hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm transition-all active:scale-95 shadow-lg shadow-crimson/25 flex-shrink-0"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Download Seal Reunion
+            </a>
+          </div>
+
+          <!-- Grid Kode Referral -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <!-- Kode Reff Streamer: MOUREN69 -->
+            <div class="rounded-xl bg-obsidian border border-white/10 crimson-border-glow p-5 flex items-center justify-between gap-4 transition-all">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kode Reff Streamer</p>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider text-white mt-1">
+                  MOUREN<span class="text-crimson">69</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('MOUREN69', 'Kode Reff Streamer MOUREN69 berhasil disalin!')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-crimson hover:bg-roseburn text-white font-semibold text-xs sm:text-sm transition-all active:scale-95 flex-shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                Salin
+              </button>
+            </div>
+
+            <!-- Kode Reff Guild: NEBULA -->
+            <div class="rounded-xl bg-obsidian border border-white/10 crimson-border-glow p-5 flex items-center justify-between gap-4 transition-all">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kode Reff Guild</p>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider text-white mt-1">
+                  NEB<span class="text-crimson">ULA</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('NEBULA', 'Kode Reff Guild NEBULA berhasil disalin!')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-crimson hover:bg-roseburn text-white font-semibold text-xs sm:text-sm transition-all active:scale-95 flex-shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                Salin
+              </button>
+            </div>
+          </div>
+
+          <!-- Link Discord Nebula (Coming Soon) -->
+          <div class="mt-5 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-slate-300">
+              <strong class="text-white">Discord Nebula:</strong> Tempat koordinasi party, diskusi build, dan mabar komunitas.
+            </div>
+            <button
+              type="button"
+              onclick="showToast('Link Discord Nebula segera hadir!')"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-obsidian hover:bg-white/10 border border-white/15 text-slate-200 font-semibold text-xs sm:text-sm transition-all active:scale-95 flex-shrink-0"
+            >
+              <!-- Discord SVG Icon -->
+              <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              Discord Nebula (Coming Soon)
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Game Lain yang Akan Datang -->
+        <div id="panel-upcoming" class="hidden panel-fade-in rounded-2xl bg-carbon border border-white/10 p-8 sm:p-12 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-obsidian border border-crimson/40 flex items-center justify-center text-crimson mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider">
+            Game #2 • Coming Soon
+          </span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-4">
+            Game Lain yang Akan Datang
+          </h3>
+          <p class="max-w-lg mx-auto text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+            Nebula Community akan terus berkembang ke game-game seru berikutnya. Pantau terus update dan pengumuman terbaru langsung melalui TikTok <strong class="text-white">@mouren.leraje</strong>.
+          </p>
+          <a
+            href="https://www.tiktok.com/@mouren.leraje?_r=1&_t=ZS-9CI95IkG44i"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-crimson hover:bg-roseburn text-white font-semibold text-sm transition-all active:scale-95"
+          >
+            Ikuti Update di TikTok
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 bg-obsidian py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-white tracking-wide">
+          NEBULA <span class="text-crimson">COMMUNITY</span>
+        </p>
+        <p class="text-xs text-slate-400 mt-1">Official Gaming Hub • Seal Reunion &amp; Multi-Game Community</p>
+      </div>
+      <div class="flex items-center gap-3 text-xs sm:text-sm font-medium">
+        <a
+          href="https://www.tiktok.com/@mouren.leraje?_r=1&_t=ZS-9CI95IkG44i"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-lg bg-carbon border border-white/10 text-slate-300 hover:text-white hover:border-crimson/50 transition-colors"
+        >
+          TikTok
+        </a>
+        <a
+          href="https://sociabuzz.com/mouren69/support"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-lg bg-carbon border border-white/10 text-slate-300 hover:text-white hover:border-crimson/50 transition-colors"
+        >
+          Social Buzz
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-carbon border border-crimson text-white text-sm font-semibold shadow-2xl shadow-crimson/30"
+  >
+    <svg class="w-5 h-5 text-crimson flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toastMessage">Berhasil disalin!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Berpindah tab Game Khusus
+    function switchGameTab(game) {
+      const sealPanel = document.getElementById("panel-seal");
+      const upcomingPanel = document.getElementById("panel-upcoming");
+      const buttons = document.querySelectorAll(".game-tab-btn");
+
+      buttons.forEach((btn) => {
+        if (btn.dataset.game === game) {
+          btn.className = "game-tab-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all bg-crimson text-white shadow-lg shadow-crimson/30";
+        } else {
+          btn.className = "game-tab-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all bg-carbon text-slate-300 border border-white/10 hover:text-white hover:border-white/30";
+        }
+      });
+
+      if (game === "seal") {
+        sealPanel.classList.remove("hidden");
+        upcomingPanel.classList.add("hidden");
+      } else {
+        sealPanel.classList.add("hidden");
+        upcomingPanel.classList.remove("hidden");
+      }
+    }
+
+    // Salin teks ke clipboard (dengan fallback document.execCommand untuk keamanan iframe)
+    function copyText(text, message) {
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      }
+      showToast(message);
+    }
+
+    // Menampilkan notifikasi toast sementara
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+      toast.classList.add("toast-active");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("toast-active");
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
+```
