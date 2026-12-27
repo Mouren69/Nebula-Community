@@ -173,15 +173,27 @@
           <button
             type="button"
             role="tab"
+            data-game="quack"
+            onclick="switchGameTab('quack')"
+            class="game-tab-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all bg-carbon text-slate-300 border border-white/10 hover:text-white hover:border-white/30"
+          >
+            <span>2. Quack Heroes</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] uppercase tracking-wider text-rose-400">Aktif</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
             data-game="upcoming"
             onclick="switchGameTab('upcoming')"
             class="game-tab-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all bg-carbon text-slate-300 border border-white/10 hover:text-white hover:border-white/30"
           >
-            <span>2. Game Lain yang Akan Datang</span>
+            <span>3. Game Lain yang Akan Datang</span>
             <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] uppercase tracking-wider text-slate-300">Soon</span>
           </button>
         </div>
 
+        <!-- PANEL 1: Seal Reunion RPG -->
         <div id="panel-seal" class="panel-fade-in rounded-2xl bg-carbon border border-crimson/40 p-6 sm:p-8 crimson-glow">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
             <div>
@@ -265,6 +277,75 @@
           </div>
         </div>
 
+        <!-- PANEL 2: Quack Heroes -->
+        <div id="panel-quack" class="hidden panel-fade-in rounded-2xl bg-carbon border border-crimson/40 p-6 sm:p-8 crimson-glow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-crimson/20 text-rose-400 border border-crimson/30 text-xs font-bold uppercase tracking-wider">
+                Game #2 • Official Active
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-3">Quack Heroes</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                Akses download resmi, kode referral streamer MOUREN, dan gabung Discord komunitas Nebula.
+              </p>
+            </div>
+
+            <a
+              href="https://quack.rakumaro.com/c/mouren"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-crimson to-roseburn hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm transition-all active:scale-95 shadow-lg shadow-crimson/25 flex-shrink-0"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Download Quack Heroes
+            </a>
+          </div>
+
+          <div class="mt-6">
+            <div class="rounded-xl bg-obsidian border border-white/10 crimson-border-glow p-5 flex items-center justify-between gap-4 transition-all">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kode Reff</p>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider text-white mt-1">
+                  MOU<span class="text-crimson">REN</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('MOUREN', 'Kode Reff MOUREN berhasil disalin!')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-crimson hover:bg-roseburn text-white font-semibold text-xs sm:text-sm transition-all active:scale-95 flex-shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                Salin
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-slate-300">
+              <strong class="text-white">Discord Nebula:</strong> Tempat diskusi tips, strategi, dan mabar Quack Heroes bareng komunitas.
+            </div>
+            <a
+              href="https://discord.gg/KJhaMQjBfJ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold text-xs sm:text-sm transition-all active:scale-95 shadow-lg shadow-[#5865F2]/25 flex-shrink-0"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              Join Discord Nebula
+            </a>
+          </div>
+        </div>
+
+        <!-- PANEL 3: Game Lain yang Akan Datang -->
         <div id="panel-upcoming" class="hidden panel-fade-in rounded-2xl bg-carbon border border-white/10 p-8 sm:p-12 text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-obsidian border border-crimson/40 flex items-center justify-center text-crimson mb-5">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -273,7 +354,7 @@
             </svg>
           </div>
           <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider">
-            Game #2 • Coming Soon
+            Game #3 • Coming Soon
           </span>
           <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-4">
             Game Lain yang Akan Datang
@@ -300,7 +381,7 @@
         <p class="font-display font-bold text-white tracking-wide">
           NEBULA <span class="text-crimson">COMMUNITY</span>
         </p>
-        <p class="text-xs text-slate-400 mt-1">Official Gaming Hub • Seal Reunion &amp; Multi-Game Community</p>
+        <p class="text-xs text-slate-400 mt-1">Official Gaming Hub • Seal Reunion, Quack Heroes &amp; Multi-Game Community</p>
       </div>
       <div class="flex items-center gap-3 text-xs sm:text-sm font-medium">
         <a
@@ -346,6 +427,7 @@
   <script>
     function switchGameTab(game) {
       const sealPanel = document.getElementById("panel-seal");
+      const quackPanel = document.getElementById("panel-quack");
       const upcomingPanel = document.getElementById("panel-upcoming");
       const buttons = document.querySelectorAll(".game-tab-btn");
 
@@ -357,11 +439,15 @@
         }
       });
 
+      sealPanel.classList.add("hidden");
+      quackPanel.classList.add("hidden");
+      upcomingPanel.classList.add("hidden");
+
       if (game === "seal") {
         sealPanel.classList.remove("hidden");
-        upcomingPanel.classList.add("hidden");
+      } else if (game === "quack") {
+        quackPanel.classList.remove("hidden");
       } else {
-        sealPanel.classList.add("hidden");
         upcomingPanel.classList.remove("hidden");
       }
     }
